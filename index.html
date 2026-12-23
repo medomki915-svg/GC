@@ -77,28 +77,31 @@
     pointer-events: none;
   }
 
-  /* ===== Logo — Top Left, Sharp & Clear ===== */
+  /* ===== Logo — Top Left, Circular ===== */
   .logo-corner {
     position: fixed;
     top: 18px;
     left: 18px;
     z-index: 10;
-    width: clamp(96px, 26vw, 140px);
+    width: clamp(72px, 18vw, 108px);
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    overflow: hidden;
     display: flex;
     align-items: center;
     justify-content: center;
-    /* no filter — maximum crispness */
+    border: 2px solid rgba(168, 226, 44, 0.55);
+    background: #121215;
+    box-shadow: 0 0 18px rgba(168, 226, 44, 0.28);
   }
 
   .logo-corner img {
     width: 100%;
-    height: auto;
+    height: 100%;
     display: block;
-    object-fit: contain;
+    object-fit: cover;
+    border-radius: 50%;
     image-rendering: -webkit-optimize-contrast;
-    image-rendering: crisp-edges;
-    /* very subtle glow to keep the neon feel without softening */
-    filter: drop-shadow(0 0 8px rgba(168,226,44,0.35));
   }
 
   /* ===== Page Container — Text Centered Vertically in Middle ===== */
@@ -201,13 +204,13 @@
     .page { gap: 14px; }
     .headline-amount { font-size: clamp(48px, 14vw, 78px); }
     .cta-btn { padding: 11px 22px; font-size: 13px; }
-    .logo-corner { top: 12px; left: 12px; width: clamp(72px, 20vw, 100px); }
+    .logo-corner { top: 12px; left: 12px; width: clamp(58px, 14vw, 78px); }
   }
 
   @media (min-width: 720px) {
     .page { max-width: 620px; gap: 32px; }
     .cta-btn { padding: 17px 40px; font-size: 16px; }
-    .logo-corner { top: 24px; left: 24px; width: 150px; }
+    .logo-corner { top: 24px; left: 24px; width: 116px; }
   }
 </style>
 </head>
@@ -221,14 +224,9 @@
 </div>
 <div class="light-accent"></div>
 
-<!-- Logo — Top Left (Original PNG, no black bg) -->
+<!-- Logo — Top Left (Circular) -->
 <div class="logo-corner" aria-label="Große Chancen Academy">
-  <!--
-    ضع صورة اللوجو الأصلية (النيون الأخضر GC) بجانب ملف index.html
-    وسمّها: logo.png  (أو logo.jpg وعدّل الامتداد هنا)
-    الصورة يجب أن تكون شفافة (PNG) بدون خلفية سوداء.
-  -->
-  <img src="logo2.png" alt="GC Logo" onerror="this.style.display='none'">
+  <img src="logo2.jpg" alt="GC Logo" onerror="this.parentElement.style.display='none'">
 </div>
 
 <!-- Main Content -->
